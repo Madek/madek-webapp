@@ -274,7 +274,6 @@ Madek::Application.routes.draw do
 
   resources :groups, only: :index
 
-  post '/session/sign_in', to: 'sessions#sign_in', as: 'sign_in'
   post '/session/sign_out', to: 'sessions#sign_out', as: 'sign_out'
   post '/session/uberadmin', to: 'users#toggle_uberadmin', as: 'toggle_uberadmin'
   patch '/session/list_config', to: 'users#set_list_config'
@@ -282,14 +281,16 @@ Madek::Application.routes.draw do
   get '/session/shib_sign_in', to: 'sessions#shib_sign_in'
 
   # user-friendly redirects:
-  get '/session/sign_in', to: 'sessions#redirect_for_get_methods'
   get '/session/sign_out', to: 'sessions#redirect_for_get_methods'
   get '/session/uberadmin', to: 'sessions#redirect_for_get_methods'
 
-  # drop-in replacement for auth module (not for production)
+  # drop-in replacement for auth module (not for production); in production,
+  # sign-in goes through the auth service only, where a second factor applies
   if Rails.env.development? or Rails.env.test?
     get '/auth/sign-in', to: 'test_auth#step1'
     get '/auth/sign-in/auth-systems', to: 'test_auth#step2'
+    post '/session/sign_in', to: 'sessions#sign_in', as: 'sign_in'
+    get '/session/sign_in', to: 'sessions#redirect_for_get_methods'
   end
 
   post '/zencoder_jobs/:id/notification' => 'zencoder_jobs#notification', as: :zencoder_job_notification
