@@ -43,7 +43,8 @@ else
     echo "Linking $CACHED_ARCHIVE to $ARCHIVE_NAME.tar.gz"
     ln -sf $CACHED_ARCHIVE $ARCHIVE_NAME.tar.gz
     # Clean cached jars older than a week
-    find $TMP_DIR -maxdepth 1 -name "${ARCHIVE_NAME}_*.tar.gz" -type f -mtime +7 -delete
+    # best effort: other processes may remove their temp dirs during the scan
+    find $TMP_DIR -maxdepth 1 -name "${ARCHIVE_NAME}_*.tar.gz" -type f -mtime +7 -delete 2>/dev/null || true
 fi
 
 
