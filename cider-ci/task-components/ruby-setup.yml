@@ -4,7 +4,7 @@ traits:
 scripts:
 
   webapp-bundle-ruby:
-    exclusive_executor_resource: asdf-ruby
+    exclusive_executor_resource: ruby-setup
     timeout: 20 Minutes
     body: |
       #!/usr/bin/env bash

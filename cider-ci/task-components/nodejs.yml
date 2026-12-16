@@ -3,7 +3,7 @@ traits:
 
 scripts:
   nodejs-setup:
-    exclusive_executor_resource: asdf-nodejs
+    exclusive_executor_resource: nodejs-setup
     body: |
       #!/usr/bin/env bash
       set -euo pipefail

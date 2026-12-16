@@ -3,7 +3,7 @@ traits:
 
 scripts:
   geckodriver-setup:
-    exclusive_executor_resource: asdf-geckodriver
+    exclusive_executor_resource: geckodriver-setup
     body: |
       #!/usr/bin/env bash
       set -euo pipefail

@@ -3,7 +3,7 @@ traits:
 
 scripts:
   firefox-setup:
-    exclusive_executor_resource: asdf-firefox
+    exclusive_executor_resource: firefox-setup
     body: |
       #!/usr/bin/env bash
       set -euo pipefail
