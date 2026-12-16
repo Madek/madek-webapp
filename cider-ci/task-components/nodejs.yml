@@ -2,7 +2,7 @@ traits:
   mise: true
 
 scripts:
-  nodejs-asdf-install:
+  nodejs-setup:
     exclusive_executor_resource: asdf-nodejs
     body: |
       #!/usr/bin/env bash
@@ -11,4 +11,4 @@ scripts:
   test:
     start_when:
       nodejs is installed:
-        script_key: nodejs-asdf-install
+        script_key: nodejs-setup

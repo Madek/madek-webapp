@@ -2,7 +2,7 @@ traits:
   mise: true
 
 scripts:
-  geckodriver-asdf-install:
+  geckodriver-setup:
     exclusive_executor_resource: asdf-geckodriver
     body: |
       #!/usr/bin/env bash
@@ -11,4 +11,4 @@ scripts:
   test:
     start_when:
       geckodriver is installed:
-        script_key: geckodriver-asdf-install
+        script_key: geckodriver-setup
