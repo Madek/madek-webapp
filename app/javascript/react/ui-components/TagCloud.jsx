@@ -7,7 +7,7 @@ import { parseMods } from '../lib/ui.js'
 import { omit } from '../../lib/utils.js'
 import Link from './Link.jsx'
 import Icon from './Icon.jsx'
-import NamesakesHint from './NamesakesHint.jsx'
+import Tooltipped from './Tooltipped.jsx'
 
 const TagCloud = props => {
   const { list, mod, mods } = props
@@ -20,13 +20,13 @@ const TagCloud = props => {
       style={mods && mods.includes('inline') ? { display: 'inline-block' } : {}}>
       {list.map(listItem => {
         const itemProps = { ...omit(props, 'list'), ...listItem }
-        const { count, children, mod, tag, href, disabled, onClick, person } = itemProps
+        const { count, children, mod, tag, href, disabled, onClick, tooltip } = itemProps
 
         const linkProps = {
           href,
           disabled,
           onClick,
-          className: cx('ui-tag-button', parseMods(itemProps), { 'has-namesakes': person })
+          className: cx('ui-tag-button', parseMods(itemProps))
         }
 
         const key = itemProps.key || JSON.stringify(listItem)
@@ -63,10 +63,10 @@ const TagCloud = props => {
 
         return (
           <li key={key} className={itemClass}>
-            {person ? (
-              <NamesakesHint person={person}>
+            {tooltip ? (
+              <Tooltipped text={tooltip}>
                 <span>{tagButton}</span>
-              </NamesakesHint>
+              </Tooltipped>
             ) : (
               tagButton
             )}
@@ -86,7 +86,7 @@ TagCloud.propTypes = {
       title: PropTypes.string,
       count: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
       disabled: PropTypes.bool,
-      person: PropTypes.object // only if its name exists more than once
+      tooltip: PropTypes.string
     })
   ).isRequired,
   mod: PropTypes.oneOf(['label', 'person', 'group', 'role'])

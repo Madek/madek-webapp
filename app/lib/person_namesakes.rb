@@ -42,9 +42,11 @@ class PersonNamesakes
       .to_set
   end
 
+  # Split by role, because the indexes on `meta_datum_id` are partial.
   def person_ids
-    MetaDatum::Person
+    people = MetaDatum::Person
       .where(meta_datum_id: MetaDatum.where(media_entry_id: @media_resource.id).select(:id))
-      .select(:person_id)
+    people.where(role_id: nil).pluck(:person_id) |
+      people.where.not(role_id: nil).pluck(:person_id)
   end
 end

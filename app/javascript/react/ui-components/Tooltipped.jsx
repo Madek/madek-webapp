@@ -2,11 +2,13 @@
 
 import React, { useState, useEffect, useRef } from 'react'
 import PropTypes from 'prop-types'
+import { uniqueId } from 'lodash-es'
 import Tooltip from 'react-bootstrap/lib/Tooltip'
 import Overlay from 'react-bootstrap/lib/Overlay'
 
 const Tooltipped = ({ text, link, id, children }) => {
   const [showTooltip, setShowTooltip] = useState(false)
+  const [defaultId] = useState(() => uniqueId('tooltip-'))
   const targetRef = useRef(null)
   const timerRef = useRef(null)
 
@@ -45,7 +47,10 @@ const Tooltipped = ({ text, link, id, children }) => {
     <span>
       {getTriggerEl(children)}
       <Overlay show={showTooltip} target={targetRef.current} placement="top">
-        <Tooltip id={id} onMouseEnter={handleShowTooltip} onMouseLeave={handleHideTooltip}>
+        <Tooltip
+          id={id || defaultId}
+          onMouseEnter={handleShowTooltip}
+          onMouseLeave={handleHideTooltip}>
           {text}
           {link && <div>({link})</div>}
         </Tooltip>
@@ -57,7 +62,7 @@ const Tooltipped = ({ text, link, id, children }) => {
 Tooltipped.propTypes = {
   text: PropTypes.string.isRequired,
   link: PropTypes.element,
-  id: PropTypes.string.isRequired,
+  id: PropTypes.string, // unique by default
   children: PropTypes.node.isRequired
 }
 

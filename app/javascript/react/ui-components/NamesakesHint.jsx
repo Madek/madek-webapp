@@ -7,16 +7,13 @@ import Tooltipped from './Tooltipped.jsx'
 
 const NamesakesHint = ({ person, children }) =>
   person.has_namesakes ? (
-    <Tooltipped text={t('meta_data_person_has_namesakes')} id={`${person.uuid}_namesakes`}>
-      {children}
-    </Tooltipped>
+    <Tooltipped text={t('meta_data_person_has_namesakes')}>{children}</Tooltipped>
   ) : (
     children
   )
 
 NamesakesHint.propTypes = {
   person: PropTypes.shape({
-    uuid: PropTypes.string,
     has_namesakes: PropTypes.bool
   }).isRequired,
   children: PropTypes.element.isRequired

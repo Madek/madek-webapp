@@ -18,6 +18,13 @@ const prettifyJson = obj => {
   }
 }
 
+const labelizePeople = people =>
+  labelize(people).map((tag, i) =>
+    people[i].has_namesakes
+      ? { ...tag, className: 'has-namesakes', tooltip: t('meta_data_person_has_namesakes') }
+      : tag
+  )
+
 // Decorator for each type is single stateless-function-component,
 // the main/exported component just selects the right one.
 const DecoratorsByType = {
@@ -71,7 +78,7 @@ const DecoratorsByType = {
     return withRoles ? (
       <MetaDatumRolesCloud personRoleTuples={values} metaKeyId={metaKeyId} />
     ) : (
-      <UI.TagCloud mod="person" mods="small" list={labelize(values)} />
+      <UI.TagCloud mod="person" mods="small" list={labelizePeople(values)} />
     )
   },
 
