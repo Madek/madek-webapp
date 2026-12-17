@@ -1690,6 +1690,34 @@
   environment_variables:
     RSPEC_NAME: "./spec/features/media_entry/media_entry_meta_data_edit_spec.rb:109"
     RSPEC_TEST: "./spec/features/media_entry/media_entry_meta_data_edit_spec.rb[1:1:1:3]"
+"./spec/features/media_entry/media_entry_namesakes_spec.rb[1:1:1:1]":
+  name: "./spec/features/media_entry/media_entry_namesakes_spec.rb[1:1:1:1]"
+  description: 'Resource: MediaEntry People sharing their name with others unpublished
+    entry are marked on the detail page'
+  environment_variables:
+    RSPEC_NAME: "./spec/features/media_entry/media_entry_namesakes_spec.rb:39"
+    RSPEC_TEST: "./spec/features/media_entry/media_entry_namesakes_spec.rb[1:1:1:1]"
+"./spec/features/media_entry/media_entry_namesakes_spec.rb[1:1:1:2]":
+  name: "./spec/features/media_entry/media_entry_namesakes_spec.rb[1:1:1:2]"
+  description: 'Resource: MediaEntry People sharing their name with others unpublished
+    entry are marked in the edit form'
+  environment_variables:
+    RSPEC_NAME: "./spec/features/media_entry/media_entry_namesakes_spec.rb:48"
+    RSPEC_TEST: "./spec/features/media_entry/media_entry_namesakes_spec.rb[1:1:1:2]"
+"./spec/features/media_entry/media_entry_namesakes_spec.rb[1:1:2:1]":
+  name: "./spec/features/media_entry/media_entry_namesakes_spec.rb[1:1:2:1]"
+  description: 'Resource: MediaEntry People sharing their name with others published
+    entry are not marked on the detail page'
+  environment_variables:
+    RSPEC_NAME: "./spec/features/media_entry/media_entry_namesakes_spec.rb:61"
+    RSPEC_TEST: "./spec/features/media_entry/media_entry_namesakes_spec.rb[1:1:2:1]"
+"./spec/features/media_entry/media_entry_namesakes_spec.rb[1:1:2:2]":
+  name: "./spec/features/media_entry/media_entry_namesakes_spec.rb[1:1:2:2]"
+  description: 'Resource: MediaEntry People sharing their name with others published
+    entry are not marked in the edit form'
+  environment_variables:
+    RSPEC_NAME: "./spec/features/media_entry/media_entry_namesakes_spec.rb:68"
+    RSPEC_TEST: "./spec/features/media_entry/media_entry_namesakes_spec.rb[1:1:2:2]"
 "./spec/features/media_entry/media_entry_previews_spec.rb[1:1:1]":
   name: "./spec/features/media_entry/media_entry_previews_spec.rb[1:1:1]"
   description: 'Resource: MediaEntry Previews on Detail view Image: shows "large"
