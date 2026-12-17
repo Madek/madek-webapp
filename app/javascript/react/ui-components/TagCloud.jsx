@@ -7,6 +7,7 @@ import { parseMods } from '../lib/ui.js'
 import { omit } from '../../lib/utils.js'
 import Link from './Link.jsx'
 import Icon from './Icon.jsx'
+import NamesakesHint from './NamesakesHint.jsx'
 
 const TagCloud = props => {
   const { list, mod, mods } = props
@@ -19,13 +20,13 @@ const TagCloud = props => {
       style={mods && mods.includes('inline') ? { display: 'inline-block' } : {}}>
       {list.map(listItem => {
         const itemProps = { ...omit(props, 'list'), ...listItem }
-        const { count, children, mod, tag, href, disabled, onClick } = itemProps
+        const { count, children, mod, tag, href, disabled, onClick, person } = itemProps
 
         const linkProps = {
           href,
           disabled,
           onClick,
-          className: cx('ui-tag-button', parseMods(itemProps))
+          className: cx('ui-tag-button', parseMods(itemProps), { 'has-namesakes': person })
         }
 
         const key = itemProps.key || JSON.stringify(listItem)
@@ -52,13 +53,23 @@ const TagCloud = props => {
 
         const TagElm = tag || Link
 
+        const tagButton = (
+          <TagElm {...linkProps}>
+            {tagIcon && <Icon i={tagIcon} mods="ui-tag-icon" />}
+            {children}
+            {count && <span className="ui-tag-counter">{count}</span>}
+          </TagElm>
+        )
+
         return (
           <li key={key} className={itemClass}>
-            <TagElm {...linkProps}>
-              {tagIcon && <Icon i={tagIcon} mods="ui-tag-icon" />}
-              {children}
-              {count && <span className="ui-tag-counter">{count}</span>}
-            </TagElm>
+            {person ? (
+              <NamesakesHint person={person}>
+                <span>{tagButton}</span>
+              </NamesakesHint>
+            ) : (
+              tagButton
+            )}
           </li>
         )
       })}
@@ -74,7 +85,8 @@ TagCloud.propTypes = {
       href: PropTypes.string,
       title: PropTypes.string,
       count: PropTypes.oneOfType([PropTypes.number, PropTypes.string]),
-      disabled: PropTypes.bool
+      disabled: PropTypes.bool,
+      person: PropTypes.object // only if its name exists more than once
     })
   ).isRequired,
   mod: PropTypes.oneOf(['label', 'person', 'group', 'role'])

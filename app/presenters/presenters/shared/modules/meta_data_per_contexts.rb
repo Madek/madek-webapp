@@ -8,7 +8,8 @@ module Presenters
 
           private
 
-          def build_meta_data_context(app_resource, user, context)
+          def build_meta_data_context(
+            app_resource, user, context, namesakes: nil)
             # NOTE: cant just `JOIN` them all together like in `by_vocabulary`,
             #   because there we can sort later
             #   by vocab/key (which have 1:1 relation).
@@ -16,17 +17,18 @@ module Presenters
             Pojo.new(
               context: Presenters::Contexts::ContextCommon.new(context),
               meta_data: _presenterify_key_values(
-                app_resource, user, context)
+                app_resource, user, context, namesakes)
             )
           end
 
-          def _presenterify_key_values(app_resource, user, context)
+          def _presenterify_key_values(
+            app_resource, user, context, namesakes)
             meta_data_for_context(app_resource, user, context).map do |pair|
               Pojo.new(
                 context_key: Presenters::ContextKeys::ContextKeyCommon.new(
                   pair[:context_key]),
                 meta_datum: Presenters::MetaData::MetaDatumCommon.new(
-                  pair[:meta_datum], user)
+                  pair[:meta_datum], user, namesakes: namesakes)
               )
             end
           end

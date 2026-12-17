@@ -4,8 +4,9 @@ module Presenters
       include Presenters::Shared::Modules::VocabularyConfig
       include Presenters::Shared::Modules::MetaDataPerContexts
 
-      def initialize(app_resource, user)
+      def initialize(app_resource, user, namesakes: nil)
         @user = user
+        @namesakes = namesakes
         super(app_resource)
       end
 
@@ -40,7 +41,8 @@ module Presenters
       private
 
       def _build_meta_data_context(context)
-        build_meta_data_context(@app_resource, @user, context)
+        build_meta_data_context(
+          @app_resource, @user, context, namesakes: @namesakes)
       end
 
       def _by_vocabulary(meta_data)
@@ -57,7 +59,7 @@ module Presenters
           if meta_data.nil? then []
           else meta_data
             .sort_by { |md| md.meta_key.position }
-            .map { |md| presenter.new(md, @user) }
+            .map { |md| presenter.new(md, @user, namesakes: @namesakes) }
           end
 
         Pojo.new(

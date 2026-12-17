@@ -16,6 +16,7 @@ UILibrary.labelize = resourceList =>
   resourceList.map((resource, i) => ({
     children: resourceName(resource),
     href: resource.url,
+    person: resource.has_namesakes ? resource : undefined,
     key: `${resource.uuid}-${i}`
   }))
 

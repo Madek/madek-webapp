@@ -1,9 +1,10 @@
 module Presenters
   module MetaData
     class MetaDatumCommon < Presenters::Shared::AppResource
-      def initialize(app_resource, user)
+      def initialize(app_resource, user, namesakes: nil)
         super(app_resource)
         @user = user
+        @namesakes = namesakes
       end
 
       delegate_to_app_resource(:meta_key_id,
@@ -18,6 +19,7 @@ module Presenters
       def values
         @values ||= wrap_in_array(@app_resource.value)
           .map { |v| indexify_if_necessary(v) }
+          .each { |v| flag_if_namesake(v) }
       end
 
       def literal_values
@@ -30,6 +32,13 @@ module Presenters
       end
 
       private
+
+      # Only flagged people get the attribute, others are dumped unchanged.
+      def flag_if_namesake(value)
+        return unless value.is_a?(Presenters::People::PersonIndex)
+        return unless @namesakes&.include?(value.uuid)
+        value.define_singleton_method(:has_namesakes) { true }
+      end
 
       def wrap_in_array(value)
         if value.class < ActiveRecord::Associations::CollectionProxy

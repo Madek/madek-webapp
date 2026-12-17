@@ -33,7 +33,8 @@ module Presenters
       end
 
       def meta_data
-        Presenters::MetaData::MetaDataEdit.new(@app_resource, @user)
+        Presenters::MetaData::MetaDataEdit.new(
+          @app_resource, @user, namesakes: PersonNamesakes.new(@app_resource))
       end
 
       def edit_by_context_urls

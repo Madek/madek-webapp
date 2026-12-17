@@ -28,10 +28,12 @@ import {
  * Full docs: https://github.com/decaffeinate/decaffeinate/blob/master/docs/suggestions.md
  */
 import React from 'react'
+import cx from 'classnames'
 import PropTypes from 'prop-types'
 import { t } from '../../lib/ui.js'
 import decorateResource from '../decorate-resource-names.js'
 import NewPersonWidget from './new-person-widget.jsx'
+import NamesakesHint from '../../ui-components/NamesakesHint.jsx'
 let AutoComplete = null // only required client-side!
 
 class InputResources extends React.Component {
@@ -293,14 +295,16 @@ class InputResources extends React.Component {
                 const style = item.isNew ? { fontStyle: 'italic' } : {}
                 return (
                   <li
-                    className="multi-select-tag"
+                    className={cx('multi-select-tag', { 'has-namesakes': item.has_namesakes })}
                     style={style}
                     key={
                       item.uuid ||
                       (typeof item.getId === 'function' ? item.getId() : undefined) ||
                       JSON.stringify(item)
                     }>
-                    {decorateResource(item)}
+                    <NamesakesHint person={item}>
+                      <span>{decorateResource(item)}</span>
+                    </NamesakesHint>
                     <a className="multi-select-tag-remove" onClick={remover}>
                       <i className="icon-close" />
                     </a>
@@ -412,7 +416,15 @@ class InputResources extends React.Component {
                               <tr key={i}>
                                 <td className="pas">
                                   <strong className="mrs">{i + 1}.</strong>
-                                  {decorateResource(item)}
+                                  <NamesakesHint person={item}>
+                                    <span
+                                      className={cx({
+                                        'ui-tag-button not-interactive has-namesakes':
+                                          item.has_namesakes
+                                      })}>
+                                      {decorateResource(item)}
+                                    </span>
+                                  </NamesakesHint>
                                   {(() => {
                                     if (present(item.role)) {
                                       ;({ role } = item)

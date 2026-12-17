@@ -65,6 +65,10 @@
     cursor: default
   &.not-interactive
     cursor: default
+  &.has-namesakes,
+  &.has-namesakes:hover
+    border-color: $orange
+    +box-shadow(0 0 0 1px $orange)
 
 .ui-tag-icon
   color: (darken($mono-light, 5%))

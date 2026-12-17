@@ -2,13 +2,19 @@ module Presenters
   module MetaData
     class MetaDataEdit < Presenters::Shared::AppResourceWithUser
 
+      def initialize(app_resource, user, namesakes: nil)
+        super(app_resource, user)
+        @namesakes = namesakes
+      end
+
       def meta_datum_by_meta_key_id
         @meta_datum_by_meta_key_id ||=
           Hash[
             fetch_usable_meta_data.map do |meta_datum|
               [
                 meta_datum.meta_key_id,
-                Presenters::MetaData::MetaDatumEdit.new(meta_datum, @user)
+                Presenters::MetaData::MetaDatumEdit.new(
+                  meta_datum, @user, namesakes: @namesakes)
               ]
             end
           ]

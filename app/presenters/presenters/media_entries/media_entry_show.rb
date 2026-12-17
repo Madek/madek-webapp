@@ -94,7 +94,8 @@ module Presenters
           show export xmp_import more_data usage_data show_by_confidential_link
         )
           .include?(@active_tab)
-        Presenters::MetaData::MetaDataShow.new(@app_resource, @user)
+        Presenters::MetaData::MetaDataShow.new(
+          @app_resource, @user, namesakes: PersonNamesakes.new(@app_resource))
       end
 
       def more_data
