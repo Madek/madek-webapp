@@ -29,12 +29,13 @@ module Modules
 
         store_xmp_sidecar!(media_entry, file, data)
 
-        imported, failed = store_io_mapped_meta_data!(media_entry, data, overwrite: true)
-        log_into_edit_sessions!(media_entry) if imported.any?
+        imported, partial, failed =
+          store_io_mapped_meta_data!(media_entry, data, overwrite: true)
+        log_into_edit_sessions!(media_entry) if imported.any? || partial.any?
 
         redirect_to(
           media_entry_path(media_entry),
-          flash: xmp_import_flash(imported, failed))
+          flash: xmp_import_flash(imported, partial, failed))
       end
 
       private
@@ -75,18 +76,27 @@ module Modules
         false
       end
 
-      def xmp_import_flash(imported, failed)
+      def xmp_import_flash(imported, partial, failed)
         labels = ->(meta_keys) { meta_keys.map { |mk| mk.label.presence || mk.id }.join(', ') }
         flash = {}
         if imported.any?
           flash[:success] = I18n.t(:media_entry_xmp_import_flash_success) + labels.(imported)
-        elsif failed.empty?
+        elsif partial.empty? && failed.empty?
           flash[:warning] = I18n.t(:media_entry_xmp_import_flash_nothing)
         end
-        if failed.any?
-          level = imported.any? ? :warning : :error
-          flash[level] = I18n.t(:media_entry_xmp_import_flash_failed) + labels.(failed)
+        warnings = []
+        if partial.any?
+          warnings << I18n.t(:media_entry_xmp_import_flash_partial) + labels.(partial)
         end
+        if failed.any?
+          message = I18n.t(:media_entry_xmp_import_flash_failed) + labels.(failed)
+          if imported.empty? && partial.empty?
+            flash[:error] = message
+          else
+            warnings << message
+          end
+        end
+        flash[:warning] = warnings.join("\n") if warnings.any?
         flash
       end
     end

@@ -8,6 +8,10 @@
     { level: levels_map[level.to_sym] || level, text: text}
   end
 
+  if (banner = banner_message)
+    alerts.unshift({ level: 'warning', text: banner })
+  end
+
 
   if controller_name == 'media_entries' && [
       'show',

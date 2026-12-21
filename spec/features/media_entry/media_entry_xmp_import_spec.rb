@@ -107,6 +107,67 @@ feature 'Resource: MediaEntry' do
         .to match_array [person_a, person_b]
     end
 
+    scenario 'imports people from an XMP array with names containing commas' do
+      person_a = create(:person)
+      person_b = create(:person)
+
+      import_xmp(creators: [CGI.escapeHTML("Muster, Max <#{person_a.id}>"),
+                            CGI.escapeHTML("Meier, Eva <http://www.example.com/people/#{person_b.id}>")])
+
+      expect(page).to have_selector('.ui-alert.success', text: people_meta_key.label)
+      expect(media_entry.reload.meta_data.find_by(meta_key: people_meta_key).people)
+        .to match_array [person_a, person_b]
+    end
+
+    scenario 'imports keywords from a text value, ignoring text around the UUIDs' do
+      keyword_a = create(:keyword, meta_key: keywords_meta_key)
+      keyword_b = create(:keyword, meta_key: keywords_meta_key)
+
+      import_xmp(subjects: [CGI.escapeHTML("Foo, Bar <#{keyword_a.id}>, #{keyword_b.id}")])
+
+      expect(page).to have_selector('.ui-alert.success', text: keywords_meta_key.label)
+      expect(media_entry.reload.meta_data.find_by(meta_key: keywords_meta_key).keywords)
+        .to match_array [keyword_a, keyword_b]
+    end
+
+    scenario 'imports the known people and reports unknown ones as partly imported' do
+      person = create(:person)
+
+      import_xmp(creators: [person.id, SecureRandom.uuid])
+
+      expect(page).to have_no_selector('.ui-alert.success')
+      expect(page).to have_selector(
+        '.ui-alert.warning',
+        text: flash_listing(:media_entry_xmp_import_flash_partial, people_meta_key))
+      expect(media_entry.reload.meta_data.find_by(meta_key: people_meta_key).people)
+        .to match_array [person]
+    end
+
+    scenario 'reports a list entry without UUID as partly imported' do
+      keyword = create(:keyword, meta_key: keywords_meta_key)
+
+      import_xmp(title: 'Sidecar Title', subjects: ['Landschaft', keyword.id])
+
+      expect(page).to have_selector('.ui-alert.success', text: text_meta_key.label)
+      expect(page).to have_selector(
+        '.ui-alert.warning',
+        text: flash_listing(:media_entry_xmp_import_flash_partial, keywords_meta_key))
+      expect(media_entry.reload.meta_data.find_by(meta_key: keywords_meta_key).keywords)
+        .to match_array [keyword]
+    end
+
+    scenario 'reports a keyword of another meta key as not imported' do
+      other_meta_key = create(:meta_key_keywords, id: 'test:other_keywords')
+      foreign_keyword = create(:keyword, meta_key: other_meta_key)
+
+      import_xmp(title: 'Sidecar Title', subjects: [foreign_keyword.id])
+
+      expect(page).to have_selector(
+        '.ui-alert.warning',
+        text: flash_listing(:media_entry_xmp_import_flash_failed, keywords_meta_key))
+      expect(media_entry.reload.meta_data.find_by(meta_key: keywords_meta_key)).to be_nil
+    end
+
     scenario 'reports references to non-existent keywords and people as warning' do
       import_xmp(title: 'Sidecar Title',
                  subjects: [SecureRandom.uuid],
@@ -128,6 +189,17 @@ feature 'Resource: MediaEntry' do
       expect(page).to have_selector('.ui-alert.success', text: text_meta_key.label)
       expect(page).to have_selector('.ui-alert.warning', text: keywords_meta_key.label)
       expect(media_entry.reload.meta_data.find_by(meta_key: keywords_meta_key)).to be_nil
+    end
+
+    scenario 'shows the import warning along with a banner message' do
+      AppSetting.first.update!(banner_messages: { de: 'Banner Message', en: 'Banner Message' })
+
+      import_xmp(title: 'Sidecar Title', subjects: ['not-a-keyword'])
+
+      expect(page).to have_selector('.ui-alert.warning', text: 'Banner Message')
+      expect(page).to have_selector(
+        '.ui-alert.warning',
+        text: flash_listing(:media_entry_xmp_import_flash_failed, keywords_meta_key))
     end
 
     scenario 'reports an error if no field could be imported' do
@@ -177,6 +249,10 @@ feature 'Resource: MediaEntry' do
 end
 
 private
+
+def flash_listing(message_key, meta_key)
+  /#{Regexp.escape(I18n.t(message_key))}.*#{Regexp.escape(meta_key.label)}/
+end
 
 def import_xmp(title: nil, subjects: [], creators: [], rights: nil, owner: nil,
                extension: '.xmp', content: nil)

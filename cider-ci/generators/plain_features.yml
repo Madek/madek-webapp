@@ -2176,50 +2176,71 @@
     RSPEC_TEST: "./spec/features/media_entry/media_entry_upload_spec.rb[1:2:2:1]"
 "./spec/features/media_entry/media_entry_xmp_import_spec.rb[1:1:10]":
   name: "./spec/features/media_entry/media_entry_xmp_import_spec.rb[1:1:10]"
-  description: 'Resource: MediaEntry Action: xmp_import rejects a file without .xmp
-    extension'
+  description: 'Resource: MediaEntry Action: xmp_import reports a keyword of another
+    meta key as not imported'
   environment_variables:
-    RSPEC_NAME: "./spec/features/media_entry/media_entry_xmp_import_spec.rb:147"
+    RSPEC_NAME: "./spec/features/media_entry/media_entry_xmp_import_spec.rb:159"
     RSPEC_TEST: "./spec/features/media_entry/media_entry_xmp_import_spec.rb[1:1:10]"
 "./spec/features/media_entry/media_entry_xmp_import_spec.rb[1:1:11]":
   name: "./spec/features/media_entry/media_entry_xmp_import_spec.rb[1:1:11]"
-  description: 'Resource: MediaEntry Action: xmp_import reports an empty file as unreadable'
+  description: 'Resource: MediaEntry Action: xmp_import reports references to non-existent
+    keywords and people as warning'
   environment_variables:
-    RSPEC_NAME: "./spec/features/media_entry/media_entry_xmp_import_spec.rb:168"
+    RSPEC_NAME: "./spec/features/media_entry/media_entry_xmp_import_spec.rb:171"
     RSPEC_TEST: "./spec/features/media_entry/media_entry_xmp_import_spec.rb[1:1:11]"
 "./spec/features/media_entry/media_entry_xmp_import_spec.rb[1:1:12]":
   name: "./spec/features/media_entry/media_entry_xmp_import_spec.rb[1:1:12]"
-  description: 'Resource: MediaEntry Action: xmp_import reports a binary file as unreadable'
+  description: 'Resource: MediaEntry Action: xmp_import reports fields that could
+    not be imported as warning'
   environment_variables:
-    RSPEC_NAME: "./spec/features/media_entry/media_entry_xmp_import_spec.rb:168"
+    RSPEC_NAME: "./spec/features/media_entry/media_entry_xmp_import_spec.rb:186"
     RSPEC_TEST: "./spec/features/media_entry/media_entry_xmp_import_spec.rb[1:1:12]"
 "./spec/features/media_entry/media_entry_xmp_import_spec.rb[1:1:13]":
   name: "./spec/features/media_entry/media_entry_xmp_import_spec.rb[1:1:13]"
-  description: 'Resource: MediaEntry Action: xmp_import reports a text file as unreadable'
+  description: 'Resource: MediaEntry Action: xmp_import shows the import warning along
+    with a banner message'
   environment_variables:
-    RSPEC_NAME: "./spec/features/media_entry/media_entry_xmp_import_spec.rb:168"
+    RSPEC_NAME: "./spec/features/media_entry/media_entry_xmp_import_spec.rb:194"
     RSPEC_TEST: "./spec/features/media_entry/media_entry_xmp_import_spec.rb[1:1:13]"
 "./spec/features/media_entry/media_entry_xmp_import_spec.rb[1:1:14]":
   name: "./spec/features/media_entry/media_entry_xmp_import_spec.rb[1:1:14]"
-  description: 'Resource: MediaEntry Action: xmp_import reports an XMP file containing
-    a NUL byte as unreadable'
+  description: 'Resource: MediaEntry Action: xmp_import reports an error if no field
+    could be imported'
   environment_variables:
-    RSPEC_NAME: "./spec/features/media_entry/media_entry_xmp_import_spec.rb:168"
+    RSPEC_NAME: "./spec/features/media_entry/media_entry_xmp_import_spec.rb:205"
     RSPEC_TEST: "./spec/features/media_entry/media_entry_xmp_import_spec.rb[1:1:14]"
 "./spec/features/media_entry/media_entry_xmp_import_spec.rb[1:1:15]":
   name: "./spec/features/media_entry/media_entry_xmp_import_spec.rb[1:1:15]"
-  description: 'Resource: MediaEntry Action: xmp_import reports an XMP file containing
-    a NUL byte in a value as unreadable'
+  description: 'Resource: MediaEntry Action: xmp_import reports a sidecar without
+    importable meta data'
   environment_variables:
-    RSPEC_NAME: "./spec/features/media_entry/media_entry_xmp_import_spec.rb:168"
+    RSPEC_NAME: "./spec/features/media_entry/media_entry_xmp_import_spec.rb:212"
     RSPEC_TEST: "./spec/features/media_entry/media_entry_xmp_import_spec.rb[1:1:15]"
 "./spec/features/media_entry/media_entry_xmp_import_spec.rb[1:1:16]":
   name: "./spec/features/media_entry/media_entry_xmp_import_spec.rb[1:1:16]"
-  description: 'Resource: MediaEntry Action: xmp_import reports a truncated XMP file
-    as unreadable'
+  description: 'Resource: MediaEntry Action: xmp_import rejects a file without .xmp
+    extension'
   environment_variables:
-    RSPEC_NAME: "./spec/features/media_entry/media_entry_xmp_import_spec.rb:168"
+    RSPEC_NAME: "./spec/features/media_entry/media_entry_xmp_import_spec.rb:219"
     RSPEC_TEST: "./spec/features/media_entry/media_entry_xmp_import_spec.rb[1:1:16]"
+"./spec/features/media_entry/media_entry_xmp_import_spec.rb[1:1:17]":
+  name: "./spec/features/media_entry/media_entry_xmp_import_spec.rb[1:1:17]"
+  description: 'Resource: MediaEntry Action: xmp_import reports an empty file as unreadable'
+  environment_variables:
+    RSPEC_NAME: "./spec/features/media_entry/media_entry_xmp_import_spec.rb:240"
+    RSPEC_TEST: "./spec/features/media_entry/media_entry_xmp_import_spec.rb[1:1:17]"
+"./spec/features/media_entry/media_entry_xmp_import_spec.rb[1:1:18]":
+  name: "./spec/features/media_entry/media_entry_xmp_import_spec.rb[1:1:18]"
+  description: 'Resource: MediaEntry Action: xmp_import reports a binary file as unreadable'
+  environment_variables:
+    RSPEC_NAME: "./spec/features/media_entry/media_entry_xmp_import_spec.rb:240"
+    RSPEC_TEST: "./spec/features/media_entry/media_entry_xmp_import_spec.rb[1:1:18]"
+"./spec/features/media_entry/media_entry_xmp_import_spec.rb[1:1:19]":
+  name: "./spec/features/media_entry/media_entry_xmp_import_spec.rb[1:1:19]"
+  description: 'Resource: MediaEntry Action: xmp_import reports a text file as unreadable'
+  environment_variables:
+    RSPEC_NAME: "./spec/features/media_entry/media_entry_xmp_import_spec.rb:240"
+    RSPEC_TEST: "./spec/features/media_entry/media_entry_xmp_import_spec.rb[1:1:19]"
 "./spec/features/media_entry/media_entry_xmp_import_spec.rb[1:1:1]":
   name: "./spec/features/media_entry/media_entry_xmp_import_spec.rb[1:1:1]"
   description: 'Resource: MediaEntry Action: xmp_import menu item is not shown for
@@ -2227,6 +2248,27 @@
   environment_variables:
     RSPEC_NAME: "./spec/features/media_entry/media_entry_xmp_import_spec.rb:31"
     RSPEC_TEST: "./spec/features/media_entry/media_entry_xmp_import_spec.rb[1:1:1]"
+"./spec/features/media_entry/media_entry_xmp_import_spec.rb[1:1:20]":
+  name: "./spec/features/media_entry/media_entry_xmp_import_spec.rb[1:1:20]"
+  description: 'Resource: MediaEntry Action: xmp_import reports an XMP file containing
+    a NUL byte as unreadable'
+  environment_variables:
+    RSPEC_NAME: "./spec/features/media_entry/media_entry_xmp_import_spec.rb:240"
+    RSPEC_TEST: "./spec/features/media_entry/media_entry_xmp_import_spec.rb[1:1:20]"
+"./spec/features/media_entry/media_entry_xmp_import_spec.rb[1:1:21]":
+  name: "./spec/features/media_entry/media_entry_xmp_import_spec.rb[1:1:21]"
+  description: 'Resource: MediaEntry Action: xmp_import reports an XMP file containing
+    a NUL byte in a value as unreadable'
+  environment_variables:
+    RSPEC_NAME: "./spec/features/media_entry/media_entry_xmp_import_spec.rb:240"
+    RSPEC_TEST: "./spec/features/media_entry/media_entry_xmp_import_spec.rb[1:1:21]"
+"./spec/features/media_entry/media_entry_xmp_import_spec.rb[1:1:22]":
+  name: "./spec/features/media_entry/media_entry_xmp_import_spec.rb[1:1:22]"
+  description: 'Resource: MediaEntry Action: xmp_import reports a truncated XMP file
+    as unreadable'
+  environment_variables:
+    RSPEC_NAME: "./spec/features/media_entry/media_entry_xmp_import_spec.rb:240"
+    RSPEC_TEST: "./spec/features/media_entry/media_entry_xmp_import_spec.rb[1:1:22]"
 "./spec/features/media_entry/media_entry_xmp_import_spec.rb[1:1:2]":
   name: "./spec/features/media_entry/media_entry_xmp_import_spec.rb[1:1:2]"
   description: 'Resource: MediaEntry Action: xmp_import imports and overwrites meta
@@ -2257,31 +2299,31 @@
     RSPEC_TEST: "./spec/features/media_entry/media_entry_xmp_import_spec.rb[1:1:5]"
 "./spec/features/media_entry/media_entry_xmp_import_spec.rb[1:1:6]":
   name: "./spec/features/media_entry/media_entry_xmp_import_spec.rb[1:1:6]"
-  description: 'Resource: MediaEntry Action: xmp_import reports references to non-existent
-    keywords and people as warning'
+  description: 'Resource: MediaEntry Action: xmp_import imports people from an XMP
+    array with names containing commas'
   environment_variables:
     RSPEC_NAME: "./spec/features/media_entry/media_entry_xmp_import_spec.rb:110"
     RSPEC_TEST: "./spec/features/media_entry/media_entry_xmp_import_spec.rb[1:1:6]"
 "./spec/features/media_entry/media_entry_xmp_import_spec.rb[1:1:7]":
   name: "./spec/features/media_entry/media_entry_xmp_import_spec.rb[1:1:7]"
-  description: 'Resource: MediaEntry Action: xmp_import reports fields that could
-    not be imported as warning'
+  description: 'Resource: MediaEntry Action: xmp_import imports keywords from a text
+    value, ignoring text around the UUIDs'
   environment_variables:
-    RSPEC_NAME: "./spec/features/media_entry/media_entry_xmp_import_spec.rb:125"
+    RSPEC_NAME: "./spec/features/media_entry/media_entry_xmp_import_spec.rb:122"
     RSPEC_TEST: "./spec/features/media_entry/media_entry_xmp_import_spec.rb[1:1:7]"
 "./spec/features/media_entry/media_entry_xmp_import_spec.rb[1:1:8]":
   name: "./spec/features/media_entry/media_entry_xmp_import_spec.rb[1:1:8]"
-  description: 'Resource: MediaEntry Action: xmp_import reports an error if no field
-    could be imported'
+  description: 'Resource: MediaEntry Action: xmp_import imports the known people and
+    reports unknown ones as partly imported'
   environment_variables:
     RSPEC_NAME: "./spec/features/media_entry/media_entry_xmp_import_spec.rb:133"
     RSPEC_TEST: "./spec/features/media_entry/media_entry_xmp_import_spec.rb[1:1:8]"
 "./spec/features/media_entry/media_entry_xmp_import_spec.rb[1:1:9]":
   name: "./spec/features/media_entry/media_entry_xmp_import_spec.rb[1:1:9]"
-  description: 'Resource: MediaEntry Action: xmp_import reports a sidecar without
-    importable meta data'
+  description: 'Resource: MediaEntry Action: xmp_import reports a list entry without
+    UUID as partly imported'
   environment_variables:
-    RSPEC_NAME: "./spec/features/media_entry/media_entry_xmp_import_spec.rb:140"
+    RSPEC_NAME: "./spec/features/media_entry/media_entry_xmp_import_spec.rb:146"
     RSPEC_TEST: "./spec/features/media_entry/media_entry_xmp_import_spec.rb[1:1:9]"
 "./spec/features/media_entry/permissions/close_and_cancel_spec.rb[1:1]":
   name: "./spec/features/media_entry/permissions/close_and_cancel_spec.rb[1:1]"

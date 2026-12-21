@@ -53,7 +53,7 @@ module Modules
         current_user,
         media_entry_id: media_entry.id,
         meta_key_id: meta_key_id,
-        value: meta_datum_value(meta_key, value)
+        value: checked_meta_datum_value(meta_key, value).first
     end
   end
 end
