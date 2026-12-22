@@ -12,7 +12,7 @@ Environment=PATH={{madek_webapp_ruby_dir}}/bin:/usr/local/bin:/usr/bin:/bin
 Environment=RAILS_LOG_LEVEL=WARN
 Environment=RAILS_ENV=production
 Environment=RAILS_SERVE_STATIC_FILES=Yes
-Environment=SECRET_KEY_BASE={{secret_key_base}}
+EnvironmentFile={{madek_secrets_env_file}}
 ExecStart={{madek_webapp_ruby_dir}}/bin/ruby -S bundle exec rake madek:produce_weekly_emails
 
 {% if produce_weekly_emails_custom_extend is defined and produce_weekly_emails_custom_extend %}

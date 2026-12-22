@@ -22,3 +22,7 @@
       development:
         <<: *DEFAULT
     dest: '{{madek_webapp_dir}}/config/secrets.yml'
+    owner: root
+    group: "{{madek_webapp_user}}"
+    mode: 0640
+  no_log: true
