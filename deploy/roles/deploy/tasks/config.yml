@@ -13,12 +13,21 @@
       development:
         <<: *DEFAULT
     dest: '{{madek_webapp_dir}}/config/database.yml'
+    owner: '{{madek_webapp_user}}'
+    mode: 0600
 
-- name: configure database secret
+# Rails reads the secret from the environment of the service; it does not
+# read config/secrets.yml anymore
+- name: remove the unused secrets.yml
+  file:
+    path: '{{madek_webapp_dir}}/config/secrets.yml'
+    state: absent
+
+- name: install the environment file of the service (contains a secret)
   copy:
     content: |
-      production: &DEFAULT
-        secret_key_base: "{{secret_key_base}}"
-      development:
-        <<: *DEFAULT
-    dest: '{{madek_webapp_dir}}/config/secrets.yml'
+      SECRET_KEY_BASE={{secret_key_base}}
+    dest: /etc/madek/webapp.env
+    owner: root
+    group: root
+    mode: 0600
