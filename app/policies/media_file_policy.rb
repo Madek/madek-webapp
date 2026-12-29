@@ -6,6 +6,10 @@ class MediaFilePolicy < DefaultPolicy
     # either public allowed
     return true if entry.get_full_size?
 
+    # everything below is about a person: without one there is nothing to
+    # compare (an entry of a delegation has no responsible user either)
+    return false if user.nil?
+
     # … by 'responsible' role
     return true if user == entry.responsible_user or entry.delegation_with_user?(user)
 
