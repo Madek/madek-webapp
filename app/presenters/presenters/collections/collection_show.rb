@@ -252,13 +252,6 @@ module Presenters
       # rubocop:enable CyclomaticComplexity
       # rubocop:enable PerceivedComplexity
 
-      # NOTE: this is only needed for fetching MetaData in Box ListView
-      #       MUST be consistent with the MediaEntry!
-      #       it is only used via sparse-request, prevent dumping with 'private'
-      def meta_data
-        Presenters::MetaData::MetaDataShow.new(@app_resource, @user)
-      end
-
       def _relations_resources(action)
         all_three = Presenters::Collections::CollectionRelations.new(
           @app_resource,

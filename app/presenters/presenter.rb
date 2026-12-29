@@ -29,6 +29,15 @@ class Presenter
     sparse_spec.present? ? Presenter.deep_map(sparse_spec, self) : full_dump
   end
 
+  # A sparse dump picks from what the full dump holds: a method of the `api`
+  # that takes no arguments. See `DumpHelpers.realize_object`.
+  def sparse_property?(name)
+    name = name.to_s
+    api.any? { |m| m.to_s == name } \
+      && respond_to?(name) \
+      && method(name).arity <= 0
+  end
+
   def full_dump
     Hash[
       api
