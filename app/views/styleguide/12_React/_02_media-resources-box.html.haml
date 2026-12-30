@@ -9,8 +9,11 @@
       'interactive' => 'To be interacted with (filter, sort, paginate)'
     },
     example_locals: {
+      # The style guide is public: the list takes entries that everybody may
+      # view. (The list pages by the parameters of the request, so the scope
+      # is what limits it, not a number of entries.)
       get: Presenters::MediaEntries::MediaEntries.new(
-        MediaEntry.all.limit(36),
+        MediaEntry.viewable_by_public,
         current_user,
         list_conf: resource_list_params)
     },

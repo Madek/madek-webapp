@@ -17,7 +17,19 @@ describe ApplicationController do
     expect(@controller.current_user).not_to be_nil
   end
 
-  context 'authentication', type: :request do
+end
+
+# Request specs are a group of their own. Inside the controller group above
+# they would run with its view stubs, and those would stay on
+# ApplicationController for the rest of the process whenever a request ends in
+# another controller: every page rendered afterwards would be empty.
+describe 'Requests to the application', type: :request do
+
+  before(:each) do
+    AppSetting.first || create(:app_setting)
+  end
+
+  context 'authentication' do
 
     it 'error 401 if not logged in' do
       get my_dashboard_path
@@ -28,7 +40,7 @@ describe ApplicationController do
 
   # The start page answers without sign-in, also as JSON. A sparse request
   # picks properties of the page and nothing else.
-  context 'sparse request to the start page', type: :request do
+  context 'sparse request to the start page' do
 
     def get_sparse(spec)
       get root_path(format: :json, ___sparse: JSON.generate(spec))

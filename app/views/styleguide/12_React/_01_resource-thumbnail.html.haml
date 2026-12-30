@@ -1,4 +1,8 @@
 :ruby
+  # The style guide is public: its examples show records that everybody may
+  # view, whoever looks at the page.
+  entry = MediaEntry.viewable_by_public.first
+  collection = Collection.viewable_by_public.first
   element = {
     name: 'Deco.ResourceThumbnail',
     cssSelector: 'none',
@@ -6,10 +10,10 @@
     section: '12.1',
     mods: {},
     examples: [
-    { get: Presenters::MediaEntries::MediaEntryIndex.new(
-        MediaEntry.first, current_user) },
-    { get: Presenters::Collections::CollectionIndex.new(
-        Collection.first, current_user) } ]
+      (entry && { get: Presenters::MediaEntries::MediaEntryIndex.new(
+        entry, current_user) }),
+      (collection && { get: Presenters::Collections::CollectionIndex.new(
+        collection, current_user) }) ].compact
   }
 
 = render_partial('element', element) do
